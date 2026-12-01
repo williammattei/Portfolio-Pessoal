@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<!--
+    Este mesmo arquivo desenha duas páginas:
+    - /carros          -> listagem (gerencia = false): só mostra os carros
+    - /carros/gerencia -> gerência (gerencia = true): cadastrar, atualizar, vender e remover
+-->
+
+<head>
+    <meta charset="utf-8">
+    <title><%= gerencia ? 'Gerência dos carros' : 'Carros disponíveis' %></title>
+    <link rel="stylesheet" href="/carros.css">
+</head>
+
+<body>
+    <div class="pagina">
+
+        <nav class="menu-carros">
+            <a href="/projects.html">Projetos</a>
+            <a href="/carros.html">Carros</a>
+            <a href="/carros">Disponíveis</a>
+            <a href="/carros/gerencia">Gerência</a>
+        </nav>
+
+        <h1><%= gerencia ? 'Gerência dos carros' : 'Carros disponíveis' %></h1>
+
+        <% if (msg) { %>
+            <p class="aviso"><%= msg %></p>
+        <% } %>
+
+        <% if (gerencia) { %>
+            <!-- CREATE: formulário de carro novo (só na gerência) -->
+            <h2>Cadastrar novo carro</h2>
+            <form class="caixa" action="/carros/novo" method="POST">
+                <label>Marca <input type="text" name="marca" required></label>
+                <label>Modelo <input type="text" name="modelo" required></label>
+                <label>Ano <input type="number" name="ano" min="1900" max="2100" required></label>
+                <label>Quantidade <input type="number" name="qtde_disponivel" min="0" value="1" required></label>
+                <button type="submit">Cadastrar</button>
+            </form>
+
+            <h2>Carros cadastrados</h2>
+        <% } %>
+
+        <% if (carros.length === 0) { %>
+            <p>Nenhum carro cadastrado ainda.</p>
+        <% } else { %>
+
+            <% if (gerencia) { %>
+                <p class="dica">Para atualizar, altere os campos da linha e clique em "Atualizar".</p>
+            <% } %>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Marca</th>
+                        <th>Modelo</th>
+                        <th>Ano</th>
+                        <th>Quantidade</th>
+                        <% if (gerencia) { %><th>Ações</th><% } %>
+                    </tr>
+                </thead>
+                <tbody>
+                    <% carros.forEach(function (carro) { %>
+                        <% let id = carro._id.toString(); %>
+
+                        <% if (!gerencia) { %>
+                            <!-- Listagem: só texto -->
+                            <tr>
+                                <td><%= carro.marca %></td>
+                                <td><%= carro.modelo %></td>
+                                <td><%= carro.ano %></td>
+                                <td>
+                                    <% if (carro.qtde_disponivel > 0) { %>
+                                        <%= carro.qtde_disponivel %>
+                                    <% } else { %>
+                                        <span class="esgotado">Esgotado</span>
+                                    <% } %>
+                                </td>
+                            </tr>
+                        <% } else { %>
+                            <!-- Gerência: campos editáveis + botões -->
+                            <!-- Os campos usam form="..." para pertencer ao formulário de atualizar desta linha -->
+                            <tr>
+                                <td><input type="text" name="marca" value="<%= carro.marca %>" form="atualizar-<%= id %>" required></td>
+                                <td><input type="text" name="modelo" value="<%= carro.modelo %>" form="atualizar-<%= id %>" required></td>
+                                <td><input type="number" name="ano" value="<%= carro.ano %>" form="atualizar-<%= id %>" class="curto" required></td>
+                                <td>
+                                    <input type="number" name="qtde_disponivel" value="<%= carro.qtde_disponivel %>" min="0" form="atualizar-<%= id %>" class="curto" required>
+                                    <% if (carro.qtde_disponivel === 0) { %>
+                                        <span class="esgotado">Esgotado</span>
+                                    <% } %>
+                                </td>
+                                <td class="acoes">
+                                    <!-- UPDATE -->
+                                    <form id="atualizar-<%= id %>" action="/carros/<%= id %>/atualizar" method="POST">
+                                        <button type="submit">Atualizar</button>
+                                    </form>
+
+                                    <!-- UPDATE (venda: quantidade - 1) -->
+                                    <form action="/carros/<%= id %>/vender" method="POST">
+                                        <button type="submit" <%= carro.qtde_disponivel === 0 ? 'disabled' : '' %>>Vender</button>
+                                    </form>
+
+                                    <!-- DELETE -->
+                                    <form action="/carros/<%= id %>/remover" method="POST"
+                                          onsubmit="return confirm('Remover este carro?')">
+                                        <button type="submit" class="perigo">Remover</button>
+                                    </form>
+                                </td>
+                            </tr>
+                        <% } %>
+                    <% }) %>
+                </tbody>
+            </table>
+        <% } %>
+
+    </div>
+</body>
+
+</html>

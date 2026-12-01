@@ -1,0 +1,134 @@
+body {
+    background-color: #1e2a38;
+    color: #f2f2f2;
+    font-family: 'Roboto', Arial, sans-serif;
+    margin: 0;
+}
+
+
+.pagina {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 20px;
+    text-align: center;
+}
+
+table {
+    margin: 20px auto;
+    border-collapse: collapse;
+}
+
+.caixa {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    margin: 0 auto 20px;
+}
+
+.menu-carros a {
+    color: #ffd166;
+    margin: 0 10px;
+    text-decoration: none;
+}
+
+.menu-carros a:hover {
+    text-decoration: underline;
+}
+
+a {
+    color: #ffd166;
+}
+
+th, td {
+    border: 1px solid #44566c;
+    padding: 8px 12px;
+}
+
+th {
+    background-color: #2c3e50;
+}
+
+label {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+}
+
+input {
+    padding: 5px;
+    border-radius: 4px;
+    border: 1px solid #44566c;
+}
+
+input.curto {
+    width: 70px;
+}
+
+button {
+    background-color: #ffd166;
+    border: none;
+    border-radius: 4px;
+    padding: 6px 12px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+button:disabled {
+    background-color: #777;
+    cursor: not-allowed;
+}
+
+button.perigo {
+    background-color: #ef476f;
+    color: #fff;
+}
+
+.acoes {
+    display: flex;
+    gap: 6px;
+    justify-content: center;
+}
+
+.cartoes {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.cartao {
+    background-color: #2c3e50;
+    border: 2px solid #ffd166;
+    border-radius: 8px;
+    padding: 25px 20px;
+    width: 160px;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.cartao:hover {
+    background-color: #ffd166;
+    color: #1e2a38;
+}
+
+.aviso {
+    background-color: #2c3e50;
+    border-left: 4px solid #ffd166;
+    padding: 10px;
+    display: inline-block;
+}
+
+.esgotado {
+    background-color: #ef476f;
+    color: #fff;
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-weight: bold;
+}
+
+.dica {
+    font-size: 0.9em;
+    color: #b8c4d0;
+}
